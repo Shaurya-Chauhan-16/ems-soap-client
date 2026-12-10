@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project id="94e5626b-815c-4187-a011-b916c2cf7f10" activeEnvironment="Default" name="EMS-Mock" resourceRoot="" soapui-version="5.10.1" xmlns:con="http://eviware.com/soapui/config"><con:settings/><con:interface xsi:type="con:WsdlInterface" id="af2cc68f-a4e4-4ae2-a94c-2f05a341831f" wsaVersion="NONE" name="EMSBinding" type="wsdl" bindingName="{http://example.com/ems}EMSBinding" soapVersion="1_1" anonymous="optional" definition="file:/Users/sammy/Desktop/java-backend-practice/testing/python_test/soap-learning/ems.wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/><con:definitionCache type="TEXT" rootPart="file:/Users/sammy/Desktop/java-backend-practice/testing/python_test/soap-learning/ems.wsdl"><con:part><con:url>file:/Users/sammy/Desktop/java-backend-practice/testing/python_test/soap-learning/ems.wsdl</con:url><con:content><![CDATA[<definitions name="EMS" targetNamespace="http://example.com/ems" xmlns="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://example.com/ems" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <types>
+    <xsd:schema targetNamespace="http://example.com/ems" elementFormDefault="qualified">
+      <xsd:element name="GetDevices">
+        <xsd:complexType>
+          <xsd:sequence/>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetDevicesResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Devices">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Device" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Name" type="xsd:string"/>
+                        <xsd:element name="Status" type="xsd:string"/>
+                        <xsd:element name="Ports">
+                          <xsd:complexType>
+                            <xsd:sequence>
+                              <xsd:element name="Port" maxOccurs="unbounded">
+                                <xsd:complexType>
+                                  <xsd:simpleContent>
+                                    <xsd:extension base="xsd:string">
+                                      <xsd:attribute name="number" type="xsd:int"/>
+                                    </xsd:extension>
+                                  </xsd:simpleContent>
+                                </xsd:complexType>
+                              </xsd:element>
+                            </xsd:sequence>
+                          </xsd:complexType>
+                        </xsd:element>
+                      </xsd:sequence>
+                      <xsd:attribute name="id" type="xsd:string"/>
+                      <xsd:attribute name="type" type="xsd:string"/>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <message name="GetDevicesIn">
+    <part name="parameters" element="tns:GetDevices"/>
+  </message>
+  <message name="GetDevicesOut">
+    <part name="parameters" element="tns:GetDevicesResponse"/>
+  </message>
+  <portType name="EMSPort">
+    <operation name="GetDevices">
+      <input message="tns:GetDevicesIn"/>
+      <output message="tns:GetDevicesOut"/>
+    </operation>
+  </portType>
+  <binding name="EMSBinding" type="tns:EMSPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetDevices">
+      <soap:operation soapAction="http://example.com/ems/GetDevices"/>
+      <input>
+        <soap:body use="literal"/>
+      </input>
+      <output>
+        <soap:body use="literal"/>
+      </output>
+    </operation>
+  </binding>
+  <service name="EMSService">
+    <port name="EMSPort" binding="tns:EMSBinding">
+      <soap:address location="http://localhost:8089/mockEMS"/>
+    </port>
+  </service>
+</definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part></con:definitionCache><con:endpoints><con:endpoint>http://Terminal-of-Shadows.local:8089/mockEMS</con:endpoint><con:endpoint>http://localhost:8089/mockEMS</con:endpoint></con:endpoints><con:operation id="65a4bef9-14b8-483f-9ce2-c6cb67e72dcd" isOneWay="false" action="http://example.com/ems/GetDevices" name="GetDevices" bindingOperationName="GetDevices" type="Request-Response" inputName="" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/><con:call id="67291c4c-aa2f-4104-a351-f1d0b1ebb7a0" name="Request 1"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8089/mockEMS</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ems="http://example.com/ems">
+   <soapenv:Header/>
+   <soapenv:Body>
+      <ems:GetDevices/>
+   </soapenv:Body>
+</soapenv:Envelope>]]></con:request><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://example.com/ems/GetDevices"/></con:call></con:operation></con:interface><con:mockService id="4c42e4e5-d328-482d-ba8e-6ca2f8a27537" port="8089" path="/mockEMS" host="Terminal-of-Shadows.local" name="EMSMock"><con:settings><con:setting id="com.eviware.soapui.impl.wsdl.mock.WsdlMockService@require-soap-action">false</con:setting></con:settings><con:properties/><con:mockOperation name="GetDevices" id="41ac8665-d985-49de-8203-177182042437" interface="EMSBinding" operation="GetDevices"><con:settings/><con:defaultResponse>Response 1</con:defaultResponse><con:dispatchStyle>SEQUENCE</con:dispatchStyle><con:response name="Response 1" id="a9ca6911-de9d-43d6-a2f8-ea66fa7f9233" httpResponseStatus="200" encoding="UTF-8"><con:settings/><con:responseContent><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/">
+  <soapenv:Body>
+    <GetDevicesResponse xmlns="http://example.com/ems">
+      <Devices>
+        <Device id="R1" type="router">
+          <Name>Core-Router-1</Name><Status>UP</Status>
+          <Ports><Port number="1">active</Port><Port number="2">down</Port></Ports>
+        </Device>
+        <Device id="S1" type="switch">
+          <Name>Access-Switch-1</Name><Status>DOWN</Status>
+          <Ports><Port number="1">down</Port></Ports>
+        </Device>
+        <Device id="R2" type="router">
+          <Name>Edge-Router-2</Name><Status>UP</Status>
+          <Ports><Port number="1">active</Port></Ports>
+        </Device>
+      </Devices>
+    </GetDevicesResponse>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:responseContent><con:wsaConfig mustUnderstand="NONE" version="200508" action="http://example.com/ems/GetDevices"/></con:response><con:dispatchConfig/></con:mockOperation></con:mockService><con:properties/><con:wssContainer/><con:oAuth2ProfileContainer/><con:oAuth1ProfileContainer/></con:soapui-project>

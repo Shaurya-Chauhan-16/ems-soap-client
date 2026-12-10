@@ -1,0 +1,5 @@
+.venv/
+venv/
+__pycache__/
+ems.db
+ems_client.log
