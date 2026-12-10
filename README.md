@@ -47,4 +47,23 @@ Exit code is 0 on success and 1 on failure.
 - `soapui/EMS-Mock-soapui-project.xml` - SoapUI project with the mock service
 - `requirements.txt` - pinned library versions (zeep, requests, lxml)
 - `.gitignore` - excludes `.venv`, `ems.db`, `ems_client.log`
+
+
+## Screenshots
+
+**1. Mock server running in SoapUI**
+
+![SoapUI mock running](docs/01-mock-running.png)
+
+**2. Successful run**
+
+![Successful run](docs/02-success-run.png)
+
+**3. Stored data in SQLite**
+
+![Database contents](docs/03-database.png)
+
+**4. Server down: retries, then a safe failure**
+
+![Server down](docs/04-server-down.png)
 EOF
