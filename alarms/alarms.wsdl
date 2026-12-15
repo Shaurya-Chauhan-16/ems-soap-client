@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<definitions name="Alarms"
+  targetNamespace="http://example.com/alarms"
+  xmlns="http://schemas.xmlsoap.org/wsdl/"
+  xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+  xmlns:tns="http://example.com/alarms"
+  xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+
+  <types>
+    <xsd:schema targetNamespace="http://example.com/alarms" elementFormDefault="qualified">
+
+      <xsd:element name="GetAlarms">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Severity" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+      <xsd:element name="GetAlarmsResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="Alarms">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="Alarm" minOccurs="0" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="Severity" type="xsd:string"/>
+                        <xsd:element name="RaiseTime" type="xsd:string"/>
+                        <xsd:element name="ClearTime" type="xsd:string"/>
+                        <xsd:element name="SystemType" type="xsd:string"/>
+                        <xsd:element name="SystemName" type="xsd:string"/>
+                        <xsd:element name="Impact" type="xsd:string"/>
+                        <xsd:element name="Component" type="xsd:string"/>
+                        <xsd:element name="AdditionalInfo" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="Description" type="xsd:string"/>
+                        <xsd:element name="AlarmType" type="xsd:string"/>
+                        <xsd:element name="ProbableCause" type="xsd:string"/>
+                        <xsd:element name="EquipmentType" type="xsd:string"/>
+                        <xsd:element name="Acknowledged" type="xsd:string"/>
+                        <xsd:element name="Annotation" type="xsd:string"/>
+                        <xsd:element name="ClearedBy" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="CLFI" type="xsd:string" minOccurs="0"/>
+                        <xsd:element name="SuppressionFlag" type="xsd:string"/>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+
+    </xsd:schema>
+  </types>
+
+  <message name="GetAlarmsIn">
+    <part name="parameters" element="tns:GetAlarms"/>
+  </message>
+  <message name="GetAlarmsOut">
+    <part name="parameters" element="tns:GetAlarmsResponse"/>
+  </message>
+
+  <portType name="AlarmsPort">
+    <operation name="GetAlarms">
+      <input message="tns:GetAlarmsIn"/>
+      <output message="tns:GetAlarmsOut"/>
+    </operation>
+  </portType>
+
+  <binding name="AlarmsBinding" type="tns:AlarmsPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="GetAlarms">
+      <soap:operation soapAction="http://example.com/alarms/GetAlarms"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+
+  <service name="AlarmsService">
+    <port name="AlarmsPort" binding="tns:AlarmsBinding">
+      <soap:address location="http://localhost:8090/mockAlarms"/>
+    </port>
+  </service>
+
+</definitions>

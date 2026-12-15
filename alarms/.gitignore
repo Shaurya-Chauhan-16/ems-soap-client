@@ -1,0 +1,5 @@
+*.xlsx
+*.json
+response_*.xml
+*soapui-project.xml
+__pycache__/
